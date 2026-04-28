@@ -1,1 +1,16 @@
 
+# docker-compose.yml
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    command: redis-server --appendonly yes
+
+  redis-2:   # Redlock ke liye 2nd node
+    image: redis:7-alpine
+    ports: ["6380:6379"]
+
+  redis-3:   # Redlock ke liye 3rd node
+    image: redis:7-alpine
+    ports: ["6381:6379"]
