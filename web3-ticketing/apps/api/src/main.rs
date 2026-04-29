@@ -16,10 +16,12 @@ pub struct AppState {
 
 #[tokio::main]
 async fn main() {
+    dotenvy::dotenv().ok();
     tracing_subscriber::init();
 
-    let db = sqlx::PgPool::connect("postgresql://neondb_owner:npg_p5MILCRB0XwS@ep-falling-sound-an11lz5w-pooler.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
-        .await.unwrap();
+      let db = sqlx::PgPool::connect(&database_url)
+        .await
+        .unwrap();
 
     let redis = redis::Client::open("redis://127.0.0.1:6379").unwrap();
 
