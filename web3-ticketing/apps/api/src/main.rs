@@ -1,4 +1,4 @@
-// src/main.rs
+
 use axum::{Router, routing::{get, post}};
 use std::sync::Arc;
 use tokio::net::TcpListener;
@@ -18,7 +18,7 @@ pub struct AppState {
 async fn main() {
     tracing_subscriber::init();
 
-    let db = sqlx::PgPool::connect("postgresql://admin:secret@localhost/ticketing")
+    let db = sqlx::PgPool::connect("postgresql://neondb_owner:npg_p5MILCRB0XwS@ep-falling-sound-an11lz5w-pooler.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
         .await.unwrap();
 
     let redis = redis::Client::open("redis://127.0.0.1:6379").unwrap();
@@ -37,6 +37,6 @@ async fn main() {
         .with_state(state);
 
     let listener = TcpListener::bind("0.0.0.0:8080").await.unwrap();
-    println!("🚀 Server running on :8080");
+    println!(" Server running on :8080");
     axum::serve(listener, app).await.unwrap();
 }
